@@ -52,3 +52,20 @@ print("\nRelatório 3 Tabelas (SQLite):")
 print(df_3_tabelas)
 #Resultado real: Ana Silva -> Smartphone Z(R$ 1.250) | Eva Souza -> Notebook Pro (R$ 4.500)
 
+#Desafio 1
+
+#Desafio 2
+
+#Desafio3
+#Faturamento por categoria
+query_faturamento = '''
+    SELECT pr.categoria SUM(p.valor_total) AS faturamento
+    FROM pedidos p
+    JOIN produtos pr ON p._id_produto = pr.id_produto
+    GROUP BY pr. categoria
+    ORDER BY faturamento DESC;
+'''
+df_faturamento_categoria = pd.read_sql_query(query_faturamento, conexao)
+print("\nResultado de faturamento por categoria:")
+print(df_faturamento_categoria)
+
